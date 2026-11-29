@@ -115,6 +115,40 @@
       .quote:hover{border-left-width:6px;padding-left:17px}
     }
     @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress{display:none}}
+
+    /* Lately: a dated strip of recent wins */
+    .now{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;padding-block:28px}
+    .now article{border:1px solid var(--rule);border-radius:2px;padding:16px 16px 18px;position:relative;background:var(--bg)}
+    .now article::before{content:"";position:absolute;left:-1px;top:-1px;width:36px;height:3px;background:var(--accent)}
+    .now .when{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+    .now h3{font-family:var(--display);font-size:1.05rem;line-height:1.25;margin:0 0 6px}
+    .now p{margin:0;font-size:15px;color:var(--muted)}
+    .pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:middle}
+    /* Project Lessons: tap a card to reveal the lesson */
+    .lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;padding-block:28px}
+    .lesson{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:190px;padding:18px;border:1px solid var(--rule);border-radius:2px;background:var(--surface);color:var(--fg)}
+    .lesson:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    .lesson .q{font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.25}
+    .lesson .a{display:none;font-size:15px;line-height:1.5}
+    .lesson .hint{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:14px}
+    .lesson[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+    .lesson[aria-pressed="true"] .q{display:none}
+    .lesson[aria-pressed="true"] .a{display:block}
+    .lesson[aria-pressed="true"] .hint{color:var(--accent-fg);opacity:.85}
+    /* Text badge for learning credentials (no logos) */
+    .tbadge{width:150px;height:150px;border-radius:50%;border:3px solid var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;background:var(--surface)}
+    .tbadge b{font-family:var(--display);font-size:1.05rem;line-height:1.15}
+    .tbadge span{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:6px;text-transform:uppercase;letter-spacing:.06em}
+    @media (prefers-reduced-motion:no-preference){
+      .now article{transition:transform .2s,border-color .2s}
+      .now article:hover{transform:translateY(-3px);border-color:var(--accent)}
+      .pulse{animation:pulse 1.8s ease-in-out infinite}
+      @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+      .lesson{transition:background-color .25s,color .25s,transform .2s}
+      .lesson:hover{transform:translateY(-3px)}
+      .tbadge{transition:transform .25s ease}
+      .badges figure:hover .tbadge{transform:translateY(-4px) rotate(-4deg)}
+    }
   </style>
 
   <style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -130,7 +164,7 @@
 <div class="wrap">
   <header class="top">
     <span class="brand">Nirmal Kumar Savita</span>
-    <nav aria-label="Sections"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#testimonials">Testimonials</a><a href="#credentials">Credentials</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Sections"><a href="#lately">Lately</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#testimonials">Testimonials</a><a href="#lessons">Lessons</a><a href="#credentials">Credentials</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
   </header>
 
   <main>
@@ -155,6 +189,16 @@
     </div>
     <ul class="tags" aria-label="Sectors and domains" style="margin-top:16px"><li>Consultancy</li><li>Retail e-commerce</li><li>Cloud computing</li><li>Platform development</li><li>Retail</li><li>Health and beauty</li><li>Operations</li><li>Omnichannel</li><li>Entrepreneurship</li><li>TEDx events</li></ul>
 
+    <section id="lately">
+      <h2><span class="pulse" aria-hidden="true"></span>Lately</h2>
+      <div class="now">
+        <article><p class="when">Nov 2026</p><h3>Featured for internal mobility</h3><p>Boots Talent Acquisition shared my journey from Customer Advisor in store to the Support Office and a transformation programme.</p></article>
+        <article><p class="when">Nov 2026</p><h3>McKinsey Forward Problem-Solving Challenge</h3><p>Revisited the 7-step approach. Biggest lesson: AI can draft the analysis, but it can't tell you if you're solving the right problem.</p></article>
+        <article><p class="when">Nov 2026</p><h3>monday.com AI Solutions badge</h3><p>Earned in monday academy. Now working towards the Work Management Core certification.</p></article>
+        <article><p class="when">Oct 2026</p><h3>PRINCE2 7 Practitioner</h3><p>Passed on 25 October 2026, awarded by PeopleCert.</p></article>
+      </div>
+    </section>
+
     <section id="work">
       <h2>Selected work</h2>
 
@@ -171,7 +215,7 @@
         <div><p class="meta">2026</p><p class="meta">Boots UK</p></div>
         <div>
           <h3>Fraud prevention business case</h3>
-          <p>Helped co-author 5+ Key Business Decision papers covering payments, fraud prevention, refund controls and customer journeys. One of them was the business case for a real-time coupon validation service, with a clear approve or reject recommendation, presented to senior executives.</p>
+          <p>Helped co-author 5+ Key Business Decision papers covering payments, fraud prevention, refund controls and customer journeys. One of them was the business case for a real-time coupon validation service: I analysed £322K of annual coupon losses, compared a £136K rebuild that would not reduce fraud with a real-time service, and presented the recommendation to senior executives, with projected net savings of £94K to £125K a year from year two.</p>
           <ul class="tags"><li>Business case</li><li>Cost and benefit</li><li>Executive decisions</li></ul>
         </div>
       </article>
@@ -247,7 +291,7 @@
         <div><h3>Project Specialist</h3><p class="meta">Boots UK, Nottingham</p><ul>
           <li>Co-authored and secured approval for 230+ Jira user stories and requirements across the Payments, Itemisation, Pharmacy and Configuration workstreams of an EPOS replacement programme of 6 projects across 1,900+ stores.</li>
           <li>Produced 40+ future-state process maps in MS Visio, so stores, solution designers and suppliers work from the same standard workflows.</li>
-          <li>Completed 19+ change impact assessments covering operational, process and colleague impacts, which shaped training, communications and store readiness. Proposed rating each change by the number of stakeholders affected, so major changes are communicated before testing.</li>
+          <li>Completed 20+ change impact assessments covering operational, process and colleague impacts, which shaped training, communications and store readiness. Proposed rating each change by the number of stakeholders affected, so major changes are communicated before testing.</li>
           <li>Worked with 10+ stakeholder groups and third-party suppliers through workshops, design walkthroughs and formal sign-off.</li>
           <li>Maintain RAID logs, action trackers and plans, and manage dependencies and change control with technical teams and suppliers.</li>
         </ul></div>
@@ -279,11 +323,24 @@
       </div>
     </section>
 
+    <section id="lessons">
+      <h2>Project lessons</h2>
+      <p style="margin:20px 0 0;max-width:62ch;color:var(--muted)">From my Project Lesson series on LinkedIn. Tap a card to flip it.</p>
+      <div class="lessons">
+        <button class="lesson" type="button" aria-pressed="false"><span class="q">Is "do nothing" a decision?</span><span class="a">Yes. Every business case should compare doing nothing, doing the minimum and doing something, then choose on evidence, not instinct.</span><span class="hint">Business cases · tap to flip</span></button>
+        <button class="lesson" type="button" aria-pressed="false"><span class="q">Where does change actually happen?</span><span class="a">In people, not in the plan. Ask who is affected, what changes for them, how big it is and what help they'll have.</span><span class="hint">Change management · tap to flip</span></button>
+        <button class="lesson" type="button" aria-pressed="false"><span class="q">What wins a chaotic F1 race?</span><span class="a">Not the perfect plan, but the team that keeps re-planning lap after lap. Projects are the same: expect plans to change.</span><span class="hint">Planning · tap to flip</span></button>
+        <button class="lesson" type="button" aria-pressed="false"><span class="q">When should you write lessons learned?</span><span class="a">While the lesson still stings, not months later. A setback with a lesson attached is worth more than a win nobody learns from.</span><span class="hint">Lessons learned · tap to flip</span></button>
+      </div>
+    </section>
+
     <section id="credentials">
       <h2>Credentials</h2>
       <div class="badges">
         <figure><img src="img/prince2-practitioner.png" width="360" height="360" alt="PRINCE2 7 Practitioner certified badge from PeopleCert"><figcaption>PRINCE2 7 Practitioner</figcaption></figure>
         <figure><img src="img/prince2-foundation.png" width="360" height="360" alt="PRINCE2 7 Foundation certified badge from PeopleCert"><figcaption>PRINCE2 7 Foundation</figcaption></figure>
+        <figure><div class="tbadge" role="img" aria-label="monday academy AI Solutions badge, earned November 2026"><b>AI Solutions</b><span>monday academy</span></div><figcaption>monday.com AI Solutions badge</figcaption></figure>
+        <figure><div class="tbadge" role="img" aria-label="McKinsey Forward Problem-Solving Challenge, completed November 2026"><b>Problem Solving</b><span>McKinsey Forward</span></div><figcaption>Problem-Solving Challenge</figcaption></figure>
       </div>
       <article class="row">
         <div><p class="meta">2026</p></div>
@@ -317,7 +374,7 @@
 
     <section id="contact" class="contact">
       <h2>Contact</h2>
-      <p style="margin-top:28px">I am open to project, programme and business analysis roles in retail and technology. The best way to reach me is by email or LinkedIn.</p>
+      <p style="margin-top:28px">I always enjoy talking to people working on transformation, delivery and business analysis in retail and technology. The best way to reach me is by email or LinkedIn.</p>
       <p class="addr" id="email">nknirmal1295@gmail.com</p>
       <div class="cta">
         <button class="btn primary" id="copy" type="button">Copy email</button>
@@ -365,6 +422,11 @@
     });},{rootMargin:'-35% 0px -55% 0px'});
     secs.forEach(function(s){if(s)so.observe(s);});
   })();
+</script>
+<script>
+  [].forEach.call(document.querySelectorAll('.lesson'),function(b){
+    b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');});
+  });
 </script>
 <script>
   (function(){
